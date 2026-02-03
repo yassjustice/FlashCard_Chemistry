@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isomérisation - Flashcards Interactives</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🧪 Isomérisation</h1>
+            <p class="subtitle">ETEDA - Flashcards Visuelles</p>
+        </header>
+
+        <!-- Category Filter -->
+        <nav class="category-nav">
+            <button class="cat-btn active" data-category="all">
+                <span class="cat-icon">📚</span> Tous
+            </button>
+            <button class="cat-btn" data-category="enantiomerie">
+                <span class="cat-icon">🪞</span> Énantiomérie
+            </button>
+            <button class="cat-btn" data-category="tautomerie">
+                <span class="cat-icon">🔄</span> Tautomérie
+            </button>
+            <button class="cat-btn" data-category="epimerie">
+                <span class="cat-icon">⭐</span> Épimérie
+            </button>
+            <button class="cat-btn" data-category="diastereoisomerie">
+                <span class="cat-icon">🎯</span> Diastéréoisomérie
+            </button>
+            <button class="cat-btn" data-category="anomerie">
+                <span class="cat-icon">🍬</span> Anomérie
+            </button>
+        </nav>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0 / 0</span>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle">
+            <button class="mode-btn active" data-mode="study">📖 Étude</button>
+            <button class="mode-btn" data-mode="quiz">🎮 Quiz</button>
+        </div>
+
+        <!-- Main Flashcard Area -->
+        <main class="flashcard-area">
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <!-- Front of card -->
+                    <div class="card-face card-front">
+                        <div class="card-category" id="cardCategory">Catégorie</div>
+                        <h2 class="card-title" id="cardTitle">Titre</h2>
+                        <div class="card-visual" id="cardVisual">
+                            <!-- SVG visualization goes here -->
+                        </div>
+                        <p class="card-hint">Cliquez pour voir la réponse</p>
+                    </div>
+                    <!-- Back of card -->
+                    <div class="card-face card-back">
+                        <div class="card-category" id="cardCategoryBack">Catégorie</div>
+                        <h3 class="card-definition" id="cardDefinition">Définition</h3>
+                        <div class="card-details" id="cardDetails">
+                            <!-- Details content -->
+                        </div>
+                        <div class="card-example" id="cardExample">
+                            <!-- Example content -->
+                        </div>
+                        <div class="card-mnemonic" id="cardMnemonic">
+                            <!-- Memory tip -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Mode Overlay -->
+            <div class="quiz-overlay" id="quizOverlay" style="display: none;">
+                <h3 class="quiz-question" id="quizQuestion">Question</h3>
+                <div class="quiz-options" id="quizOptions">
+                    <!-- Quiz options generated here -->
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+            </div>
+        </main>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn" title="Précédent">
+                ◀ Précédent
+            </button>
+            <button class="nav-btn shuffle-btn" id="shuffleBtn" title="Mélanger">
+                🔀 Mélanger
+            </button>
+            <button class="nav-btn" id="nextBtn" title="Suivant">
+                Suivant ▶
+            </button>
+        </div>
+
+        <!-- Self-Assessment Buttons -->
+        <div class="assessment-buttons" id="assessmentBtns">
+            <button class="assess-btn review" id="reviewBtn">
+                🔁 À revoir
+            </button>
+            <button class="assess-btn got-it" id="gotItBtn">
+                ✅ Compris !
+            </button>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat">
+                <span class="stat-value" id="statMastered">0</span>
+                <span class="stat-label">Maîtrisées</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="statReview">0</span>
+                <span class="stat-label">À revoir</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="statTotal">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+        </div>
+
+        <!-- Quick Reference Legend -->
+        <aside class="legend-panel">
+            <h4>📋 Mémo ETEDA</h4>
+            <ul class="legend-list">
+                <li><strong>E</strong>nantiomérie → L/D, miroir 🪞</li>
+                <li><strong>T</strong>automérie → grp fonctionnel différent</li>
+                <li><strong>E</strong>pimérie → 1 C* différent ⭐</li>
+                <li><strong>D</strong>iastéréoisomérie → 2+ C* différents</li>
+                <li><strong>A</strong>nomérie → α/β (carbone anomérique)</li>
+            </ul>
+        </aside>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Bonne chance pour l'examen! 🎓</p>
+            <button class="reset-btn" id="resetBtn">🔄 Réinitialiser progression</button>
+        </footer>
+    </div>
+
+    <script src="js/data/flashcards.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
